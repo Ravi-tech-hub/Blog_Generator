@@ -12,3 +12,11 @@ venv/
 
 # Jupyter Notebook
 .ipynb_checkpoints/
+
+# LangGraph persistent checkpoints
+*.sqlite
+*.sqlite3
+*.db
+
+# Environment variables
+.env

@@ -4,6 +4,10 @@ from langchain_core.prompts import ChatPromptTemplate
 
 def get_llm(model_name:str="openai/gpt-oss-20b",temprature:float=0.5):
   api_key=os.getenv("GROQ_API_KEY")
+  if not api_key:
+    raise ValueError("GROQ_API_KEY is missing. ""Add it to your backend .env file.")
+  if not 0<=temprature<=2:
+    raise ValueError("Temprature must be between 0 to 2")
   llm=ChatGroq(model=model_name,temperature=temprature,api_key=api_key)
   return llm
 
@@ -55,6 +59,11 @@ WRITTER_PROMPT=ChatPromptTemplate([
 
 
 def writter_agent(llm:ChatGroq,topic:str,audience:str,feedback:str="",research:str="")->str:
+  if not topic.strip():
+    raise ValueError("Blog topic cannot be empty.")
+  if not research.strip():
+    raise ValueError("Research notes are required before writing the blog.")
+  
   revision_hint=f"The human provided this feedback on your previous draft and asked for these changes - {feedback}.please apply thsese change during writing the blog"
   if not feedback:
     revision_hint="This is your first attempt"

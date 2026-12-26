@@ -17,4 +17,5 @@ class BlogState(BaseModel):
   final_blog:str=""
 
   # Metadeta
-  revision_count:int=0
+  revision_count:int=Field(default=0,ge=0)
+  status:str="Started"
