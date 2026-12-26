@@ -1,0 +1,22 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.env/
+.venv/
+
+# Environment variables
+.env
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# LangGraph persistent checkpoints
+*.sqlite
+*.sqlite3
+*.db
+
+# Environment variables
+.env
